@@ -26,6 +26,7 @@ def main():
 
         screen.fill("black")
         # draw the player character
+        Starship.update(delta)
         Starship.draw(screen)
 
         pygame.display.flip()

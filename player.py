@@ -28,6 +28,6 @@ class Player(CircleShape):
         keys = pygame.key.get_pressed()
 
         if keys[pygame.K_a]:
-            self.rotate(delta)
-        if keys[pygame.K_d]:
             self.rotate(-delta)
+        if keys[pygame.K_d]:
+            self.rotate(delta)
