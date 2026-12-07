@@ -13,8 +13,12 @@ def main():
     clock = pygame.time.Clock()
     delta = 0.0
 
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+
     # player object
-    Starship = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+    Player.containers = (updatable, drawable)
+    Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
 
     # current game loop
     while True:
@@ -26,8 +30,10 @@ def main():
 
         screen.fill("black")
         # draw the player character
-        Starship.update(delta)
-        Starship.draw(screen)
+        updatable.update(delta)
+
+        for sprite in drawable:
+            sprite.draw(screen)
 
         pygame.display.flip()
 
