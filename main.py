@@ -28,6 +28,7 @@ def main():
 
     shots = pygame.sprite.Group()
     Shot.containers = (shots, updatable, drawable)
+    # shots = Shot(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
 
     # enemy sprite container
     asteroids = pygame.sprite.Group()
@@ -50,11 +51,20 @@ def main():
 
         for asteroid in asteroids.sprites():
             collision = asteroid.collides_with(player)
+            # shot_collision = shots.collides_with(asteroid)
 
             if collision:
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
+
+            for shot in shots:
+                shot_collision = shot.collides_with(asteroid)
+
+                if shot_collision:
+                    log_event("asteroid_shot")
+                    asteroid.split()
+                    shot.kill()
 
         for sprite in drawable:
             sprite.draw(screen)
